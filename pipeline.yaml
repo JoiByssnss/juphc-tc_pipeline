@@ -11,14 +11,8 @@ spec:
     - name: repo-url
     - name: branch
       default: main
+    - name: app-name
   tasks:
-  
-    - name: init
-      workspaces:
-        - name: source
-          workspace: pipeline-workspace          
-      taskRef:
-        name: cleanup
         
     - name: clone
       workspaces:
@@ -32,8 +26,6 @@ spec:
         value: $(params.repo-url)
       - name: revision
         value: $(params.branch)
-      runAfter:
-        - init
     - name: npminstall
       workspaces:
         - name: source
@@ -61,6 +53,6 @@ spec:
         kind: ClusterTask
       params:
       - name: IMAGE
-        value: "us.icr.io/$(context.pipelineRun.namespace)/$(params.app-name)"
+        value: "$(params.build-image)"
       runAfter:
         - tests
